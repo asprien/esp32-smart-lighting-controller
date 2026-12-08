@@ -1,0 +1,25 @@
+ESP32 UC BOLGELI - ASAMA 2 - IDEAL FAZ KONTROLU - 150 DERECE
+* PSpice A/D CIR NETLIST. Ideal voltage-controlled switch model.
+* This file is NOT a BTA06 or MOC3052 real device model.
+* VCTRL is a conduction-state command, not a physical triac gate waveform.
+* VGATE is a 100 us timing reference only; it is NOT connected to S1.
+* 24 Vrms / 50 Hz sinusoidal source and 57.6 ohm (10 W) resistive load.
+.PARAM VRMS=24
+.PARAM FREQ=50
+.PARAM RL=57.6
+.PARAM ALPHA=150
+.PARAM VPEAK={VRMS*SQRT(2)}
+.PARAM THALF={1/(2*FREQ)}
+.PARAM TDELAY={ALPHA/(360*FREQ)}
+.PARAM PWIDTH={THALF-TDELAY-2E-6}
+
+VSUP VIN 0 SIN(0 {VPEAK} {FREQ})
+S1 VIN VOUT CTRL 0 SW_IDEAL
+RLOAD VOUT 0 {RL}
+VCTRL CTRL 0 PULSE(0 5 {TDELAY} 1u 1u {PWIDTH} {THALF})
+VGATE GATE 0 PULSE(0 5 {TDELAY} 1u 1u 100u {THALF})
+.MODEL SW_IDEAL VSWITCH(RON=0.01 ROFF=1E8 VON=3 VOFF=2)
+
+.TRAN 20u 120ms 20ms 20u
+.PROBE V(VIN) V(VOUT) V(CTRL) V(GATE) I(RLOAD)
+.END

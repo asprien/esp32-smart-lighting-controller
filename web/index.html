@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101620">
+  <title>Üç Bölge · Aydınlatma Kontrolü</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">◈</span><span>ÜÇ BÖLGE <small>AYDINLATMA SİSTEMİ</small></span></div>
+      <div id="connection" class="connection offline"><span class="dot"></span><span>Bağlanıyor</span></div>
+    </header>
+
+    <main>
+      <div class="page-heading">
+        <div><p class="eyebrow">YEREL KONTROL PANELİ</p><h1>Işığı bölge bölge yönetin.</h1><p class="subtitle">Üç bağımsız kanalın bağıl sensör verileri ve ideal kontrol hesapları.</p></div>
+        <div class="system-card"><span>SİSTEM</span><strong id="system-status">Durum bekleniyor</strong><small id="system-detail">Sıfır geçiş bilgisi alınıyor</small></div>
+      </div>
+
+      <div id="message" class="message" role="status" aria-live="polite"></div>
+      <div id="zones" class="zone-grid" aria-label="Aydınlatma bölgeleri"></div>
+
+      <aside class="note"><span class="note-icon">i</span><p>RMS gerilim ve açı teorik model değerleridir. LDR yüzdesi ADC'den hesaplanan bağıl değerdir; lux değildir. Gerçek lamba RMS gerilimi ve AC sıfır ofseti ayrıca ölçülmelidir. Fiziksel gate çıkışları güvenlik iznine bağlıdır.</p></aside>
+    </main>
+
+    <footer><span>ESP32 · Yerel ağ</span><span>24 V RMS · 50 Hz · İdeal faz açısı modeli</span></footer>
+  </div>
+</body>
+</html>
